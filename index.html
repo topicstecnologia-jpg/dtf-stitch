@@ -1,0 +1,2879 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DTF — De Todas as Formas</title>
+  <style>
+/* =========================================================
+   DTF — De Todas as Formas  |  styles.css
+   Cinema & Filosofia — Premium Dark UI
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,300&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --bg:                   #09090f;
+  --surface:              #0e0e15;
+  --surface-low:          #111118;
+  --surface-mid:          #1a1111;
+  --surface-high:         #221919;
+  --surface-highest:      #3d3232;
+  --border:               rgba(255,255,255,0.06);
+  --border-accent:        rgba(255,179,181,0.15);
+
+  --primary:              #ffb3b5;
+  --primary-dim:          #e8a0a2;
+  --primary-container:    #6e1f28;
+  --secondary-container:  #8b1e2d;
+  --on-primary:           #5f131e;
+
+  --text:                 #f0dede;
+  --text-soft:            #dbc0c0;
+  --text-muted:           rgba(240,222,222,0.45);
+
+  --outline:              #554242;
+  --outline-soft:         rgba(85,66,66,0.4);
+
+  --glow-red:             rgba(110,31,40,0.35);
+  --glow-red-bright:      rgba(139,30,45,0.5);
+
+  --radius-sm:            6px;
+  --radius:               10px;
+  --radius-md:            14px;
+  --radius-lg:            20px;
+  --radius-xl:            28px;
+  --radius-full:          9999px;
+
+  --font-display:         'DM Sans', sans-serif;
+  --font-body:            'Lora', serif;
+
+  --ease-smooth:          cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:          cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --nav-w:                256px;
+  --header-h:             72px;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+img { display: block; }
+input, textarea { font-family: inherit; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--outline-soft); border-radius: 4px; }
+
+/* ── Page Transition ── */
+.page {
+  display: none;
+  opacity: 0;
+  animation: fadeIn 0.45s var(--ease-smooth) forwards;
+  min-height: 100vh;
+}
+.page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Utility ── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  font-size: 22px;
+  line-height: 1;
+  user-select: none;
+}
+.icon-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+.hide-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.hide-scroll::-webkit-scrollbar { display: none; }
+
+.glass {
+  background: rgba(17,17,24,0.65);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+
+/* =========================================================
+   LOGIN PAGE
+   ========================================================= */
+#page-login {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  overflow: hidden;
+}
+#page-login.active { display: flex; }
+
+.login-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.login-bg__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 640px;
+  height: 640px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, var(--glow-red-bright) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+  50%       { opacity: 1;   transform: translate(-50%, -50%) scale(1.08); }
+}
+.login-bg__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0);
+  background-size: 32px 32px;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  background: rgba(14,14,21,0.75);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-xl);
+  padding: 52px 48px;
+  box-shadow: 0 0 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,179,181,0.05) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-brand {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--primary);
+  margin-bottom: 36px;
+}
+
+.login-header { text-align: center; margin-bottom: 40px; }
+.login-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.login-header p {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.login-form { width: 100%; display: flex; flex-direction: column; gap: 20px; }
+
+.input-group {
+  position: relative;
+}
+.input-group label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.input-group input {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--outline-soft);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 15px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+.input-group input::placeholder { color: var(--text-muted); }
+.input-group input:focus {
+  border-color: var(--primary);
+  background: rgba(110,31,40,0.08);
+  box-shadow: 0 0 0 3px rgba(255,179,181,0.08);
+}
+.input-underline {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--primary-container), var(--primary));
+  border-radius: 2px;
+  transition: width 0.35s var(--ease-smooth);
+}
+.input-group:focus-within .input-underline { width: 100%; }
+
+.btn-primary {
+  width: 100%;
+  margin-top: 8px;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--primary-container), var(--secondary-container));
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 24px rgba(110,31,40,0.5);
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s, background 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.2s;
+}
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 8px 32px rgba(139,30,45,0.6);
+}
+.btn-primary:hover::after { background: rgba(255,255,255,0.05); }
+.btn-primary:active { transform: scale(0.975); }
+
+.login-footer {
+  margin-top: 28px;
+  text-align: center;
+}
+.login-footer a {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--primary);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.login-footer a:hover { border-color: var(--primary); color: var(--primary-dim); }
+
+.login-error {
+  background: rgba(147,0,10,0.2);
+  border: 1px solid rgba(255,180,171,0.3);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #ffb4ab;
+  display: none;
+  text-align: center;
+}
+.login-error.visible { display: block; }
+
+/* =========================================================
+   APP SHELL (Feed, Profile, etc.)
+   ========================================================= */
+#page-app {
+  display: none;
+  min-height: 100vh;
+}
+#page-app.active { display: flex; }
+
+/* ── Sidebar Nav ── */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--nav-w);
+  height: 100vh;
+  background: var(--surface-low);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 32px 0;
+  z-index: 100;
+  transition: transform 0.35s var(--ease-smooth);
+}
+
+.sidebar-brand {
+  padding: 0 28px 32px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.sidebar-brand__logo {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--primary);
+  line-height: 1;
+}
+.sidebar-brand__sub {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-family: var(--font-display);
+}
+
+.sidebar-nav { flex: 1; padding: 8px 0; overflow-y: auto; }
+.sidebar-nav ul { list-style: none; }
+
+.nav-item a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 28px;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s, background 0.2s;
+  position: relative;
+  border-right: 3px solid transparent;
+}
+.nav-item a:hover {
+  color: var(--text);
+  background: rgba(139,30,45,0.08);
+}
+.nav-item.active a {
+  color: var(--text);
+  background: rgba(110,31,40,0.2);
+  border-right-color: var(--primary);
+  font-weight: 600;
+}
+.nav-item.active a .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  color: var(--primary);
+}
+
+.sidebar-footer { padding: 16px 0 0; border-top: 1px solid var(--border); }
+.sidebar-footer a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 28px;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.sidebar-footer a:hover { color: #ffb4ab; }
+
+/* ── Mobile Top Bar ── */
+.topbar {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: rgba(9,9,15,0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 200;
+}
+.topbar-brand {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--primary);
+}
+.topbar-actions { display: flex; align-items: center; gap: 4px; }
+.topbar-btn {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  transition: color 0.2s, background 0.2s;
+}
+.topbar-btn:hover { color: var(--primary); background: rgba(255,179,181,0.08); }
+
+/* ── Bottom Nav (Mobile) ── */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 64px;
+  background: rgba(14,14,21,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  z-index: 200;
+}
+.bottom-nav ul {
+  list-style: none;
+  display: flex;
+  height: 100%;
+}
+.bottom-nav li { flex: 1; }
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.bottom-nav a:hover, .bottom-nav li.active a { color: var(--primary); }
+.bottom-nav li.active a .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ── App Content Area ── */
+.app-content {
+  flex: 1;
+  margin-left: var(--nav-w);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── View Panels ── */
+.view { display: none; flex: 1; padding: 40px 48px 60px; max-width: 900px; }
+.view.active {
+  display: block;
+  animation: fadeIn 0.35s var(--ease-smooth) forwards;
+}
+
+/* ── View Header ── */
+.view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+.view-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  transition: color 0.2s, background 0.2s;
+}
+.icon-btn:hover { color: var(--primary); background: rgba(255,179,181,0.08); }
+.avatar-sm {
+  width: 38px; height: 38px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--outline-soft);
+  object-fit: cover;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.avatar-sm:hover { border-color: var(--primary); }
+
+/* =========================================================
+   FEED VIEW
+   ========================================================= */
+
+/* Stories */
+.stories-section { margin-bottom: 40px; }
+.stories-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.story-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 72px;
+  cursor: pointer;
+}
+.story-ring {
+  width: 64px; height: 64px;
+  border-radius: var(--radius-full);
+  padding: 2px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary-container));
+  transition: transform 0.2s var(--ease-spring);
+}
+.story-ring:hover { transform: scale(1.08); }
+.story-ring.seen {
+  background: var(--surface-high);
+  border: 1px solid var(--outline-soft);
+}
+.story-ring img {
+  width: 100%; height: 100%;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 2px solid var(--bg);
+}
+.story-add-btn {
+  width: 64px; height: 64px;
+  border-radius: var(--radius-full);
+  background: var(--surface-low);
+  border: 1px dashed var(--outline);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--primary);
+  transition: background 0.2s, transform 0.2s var(--ease-spring);
+}
+.story-add-btn:hover { background: rgba(110,31,40,0.2); transform: scale(1.08); }
+.story-name {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--text-soft);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 72px;
+}
+
+/* Banner Card */
+.banner-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  min-height: 340px;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 40px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.4s;
+}
+.banner-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+.banner-card__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.banner-card__bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  transition: transform 0.7s var(--ease-smooth), opacity 0.4s;
+}
+.banner-card:hover .banner-card__bg img { transform: scale(1.04); opacity: 0.55; }
+.banner-card__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg) 15%, rgba(9,9,15,0.7) 55%, transparent 100%);
+}
+.banner-card__content {
+  position: relative;
+  z-index: 1;
+  padding: 32px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+.banner-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(110,31,40,0.4);
+  border: 1px solid rgba(255,179,181,0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.banner-card__info { flex: 1; }
+.banner-card__info h2 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+.banner-card__info p {
+  font-size: 14px;
+  color: var(--text-soft);
+  max-width: 480px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+.banner-members {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.avatar-stack {
+  display: flex;
+}
+.avatar-stack img, .avatar-stack .avatar-count {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--bg);
+  object-fit: cover;
+  margin-left: -10px;
+}
+.avatar-stack img:first-child { margin-left: 0; }
+.avatar-count {
+  background: var(--surface-high);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+.banner-members span {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.btn-cta {
+  padding: 14px 24px;
+  background: var(--secondary-container);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  transition: background 0.25s, transform 0.2s var(--ease-spring);
+  flex-shrink: 0;
+}
+.btn-cta:hover { background: var(--primary-container); transform: translateY(-2px); }
+.btn-cta:active { transform: scale(0.97); }
+
+/* Section Label */
+.section-label {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-label a {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 500;
+  letter-spacing: 0;
+  transition: color 0.2s;
+}
+.section-label a:hover { color: var(--primary-dim); }
+
+/* Post Cards */
+.posts-grid { display: flex; flex-direction: column; gap: 20px; }
+
+.post-card {
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.post-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.post-avatar {
+  width: 42px; height: 42px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 1px solid var(--outline-soft);
+  flex-shrink: 0;
+}
+.post-meta { flex: 1; }
+.post-author {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+.post-time {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.post-overflow {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  transition: background 0.2s, color 0.2s;
+}
+.post-overflow:hover { background: var(--surface-high); color: var(--text); }
+
+.post-body {
+  font-size: 15px;
+  color: var(--text-soft);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+.post-body strong { color: var(--text); font-weight: 600; }
+
+.post-film-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(110,31,40,0.15);
+  border: 1px solid rgba(110,31,40,0.3);
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--primary);
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.post-film-tag:hover { background: rgba(110,31,40,0.3); }
+
+.post-image {
+  width: 100%;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  object-fit: cover;
+  max-height: 380px;
+}
+
+.post-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.chip {
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(17,17,24,0.8);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--text-soft);
+  letter-spacing: 0.03em;
+  transition: border-color 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--border-accent); color: var(--primary); }
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.2s, background 0.2s;
+}
+.action-btn:hover { color: var(--primary); background: rgba(255,179,181,0.06); }
+.action-btn.liked { color: var(--primary); }
+.action-btn.liked .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+.action-btn:last-child { margin-left: auto; }
+
+/* =========================================================
+   CONVERSATIONS VIEW
+   ========================================================= */
+.conversations-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 0;
+  height: calc(100vh - 40px - 40px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--surface-low);
+}
+
+.conv-list {
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+.conv-search {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.conv-search input {
+  width: 100%;
+  background: var(--surface-mid);
+  border: 1px solid var(--outline-soft);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: var(--font-display);
+}
+.conv-search input::placeholder { color: var(--text-muted); }
+.conv-search input:focus { border-color: var(--primary); }
+
+.conv-items { overflow-y: auto; flex: 1; }
+.conv-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+}
+.conv-item:hover { background: rgba(255,255,255,0.03); }
+.conv-item.active { background: rgba(110,31,40,0.15); }
+.conv-item__avatar {
+  position: relative;
+  flex-shrink: 0;
+}
+.conv-item__avatar img {
+  width: 46px; height: 46px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 1px solid var(--outline-soft);
+}
+.online-dot {
+  position: absolute;
+  bottom: 1px; right: 1px;
+  width: 10px; height: 10px;
+  background: #4ade80;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--surface-low);
+}
+.conv-item__info { flex: 1; min-width: 0; }
+.conv-item__name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+.conv-item__preview {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.conv-item__time {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.conv-item__badge {
+  position: absolute;
+  top: 14px; right: 16px;
+  width: 18px; height: 18px;
+  background: var(--primary-container);
+  border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-low);
+}
+.chat-header img {
+  width: 38px; height: 38px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 1px solid var(--outline-soft);
+}
+.chat-header__name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.chat-header__status {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: #4ade80;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.msg { display: flex; gap: 10px; max-width: 70%; }
+.msg.sent { align-self: flex-end; flex-direction: row-reverse; }
+.msg__avatar { width: 32px; height: 32px; border-radius: var(--radius-full); object-fit: cover; flex-shrink: 0; }
+.msg__bubble {
+  background: var(--surface-high);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  border-bottom-left-radius: 4px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.msg.sent .msg__bubble {
+  background: rgba(110,31,40,0.35);
+  border-color: rgba(110,31,40,0.5);
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: 4px;
+  color: var(--text);
+}
+
+.chat-input-area {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--surface-low);
+}
+.chat-input-area input {
+  flex: 1;
+  background: var(--surface-mid);
+  border: 1px solid var(--outline-soft);
+  border-radius: var(--radius-full);
+  padding: 10px 18px;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  font-family: var(--font-display);
+  transition: border-color 0.2s;
+}
+.chat-input-area input::placeholder { color: var(--text-muted); }
+.chat-input-area input:focus { border-color: var(--primary); }
+.send-btn {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--primary-container);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text);
+  transition: background 0.2s, transform 0.2s var(--ease-spring);
+  flex-shrink: 0;
+}
+.send-btn:hover { background: var(--secondary-container); transform: scale(1.08); }
+
+/* =========================================================
+   RECOMMENDATIONS VIEW
+   ========================================================= */
+.recs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.film-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s, border-color 0.25s;
+  position: relative;
+}
+.film-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  border-color: var(--border-accent);
+}
+.film-card__poster {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s;
+}
+.film-card:hover .film-card__poster { opacity: 0.85; }
+.film-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(9,9,15,0.95) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+}
+.film-card:hover .film-card__overlay { opacity: 1; }
+.film-card__info {
+  padding: 14px;
+}
+.film-card__title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.film-card__year {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.film-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.watchlist-items { display: flex; flex-direction: column; gap: 12px; }
+.watchlist-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.watchlist-item:hover { border-color: var(--border-accent); background: rgba(110,31,40,0.06); }
+.watchlist-thumb {
+  width: 48px; height: 68px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--outline-soft);
+}
+.watchlist-info { flex: 1; }
+.watchlist-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.watchlist-meta {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.watchlist-remove {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  transition: color 0.2s, background 0.2s;
+}
+.watchlist-remove:hover { color: #ffb4ab; background: rgba(147,0,10,0.15); }
+
+/* =========================================================
+   PROFILE VIEW
+   ========================================================= */
+.profile-hero {
+  position: relative;
+  margin-bottom: 28px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  padding: 40px 32px 32px;
+  text-align: center;
+}
+.profile-hero__cover {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(110,31,40,0.2) 0%, transparent 60%);
+  pointer-events: none;
+}
+.profile-avatar {
+  width: 88px; height: 88px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 3px solid var(--primary-container);
+  margin: 0 auto 14px;
+  box-shadow: 0 0 0 6px rgba(110,31,40,0.15);
+  position: relative;
+  z-index: 1;
+}
+.profile-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
+  position: relative; z-index: 1;
+}
+.profile-handle {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  position: relative; z-index: 1;
+}
+.profile-bio {
+  font-size: 14px;
+  color: var(--text-soft);
+  max-width: 420px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+  font-style: italic;
+  position: relative; z-index: 1;
+}
+.profile-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 24px;
+  position: relative; z-index: 1;
+}
+.stat-item { text-align: center; }
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.btn-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  background: var(--surface-high);
+  border: 1px solid var(--outline-soft);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  cursor: pointer;
+  position: relative; z-index: 1;
+}
+.btn-edit:hover { background: rgba(110,31,40,0.2); border-color: var(--border-accent); color: var(--text); }
+
+/* Profile tabs */
+.profile-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+.tab-btn {
+  padding: 10px 20px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+.tab-content { display: none; animation: fadeIn 0.25s var(--ease-smooth); }
+.tab-content.active { display: block; }
+
+/* =========================================================
+   SETTINGS VIEW
+   ========================================================= */
+.settings-sections { display: flex; flex-direction: column; gap: 28px; }
+
+.settings-section {
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.settings-section__title {
+  padding: 18px 24px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.01);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+  transition: background 0.2s;
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-row:hover { background: rgba(255,255,255,0.02); }
+
+.setting-row__label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+}
+.setting-row__desc {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Toggle */
+.toggle {
+  width: 44px; height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--surface-highest);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+  flex-shrink: 0;
+  border: 1px solid var(--outline-soft);
+}
+.toggle.on { background: var(--primary-container); border-color: var(--primary-container); }
+.toggle::after {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--text-muted);
+  top: 2px; left: 2px;
+  transition: transform 0.3s var(--ease-spring), background 0.3s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.toggle.on::after { transform: translateX(20px); background: var(--primary); }
+
+.setting-select {
+  background: var(--surface-mid);
+  border: 1px solid var(--outline-soft);
+  border-radius: var(--radius);
+  padding: 7px 12px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--text-soft);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.setting-select:focus { border-color: var(--primary); }
+.setting-select option { background: var(--surface-low); }
+
+.btn-danger {
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  background: rgba(147,0,10,0.2);
+  border: 1px solid rgba(147,0,10,0.4);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffb4ab;
+  transition: background 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+.btn-danger:hover { background: rgba(147,0,10,0.35); border-color: rgba(255,180,171,0.4); }
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: backdropIn 0.25s ease;
+}
+.modal-backdrop.open { display: flex; }
+@keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--surface-low);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+  animation: modalIn 0.3s var(--ease-spring);
+}
+@keyframes modalIn { from { opacity: 0; transform: scale(0.94) translateY(10px); } to { opacity: 1; transform: none; } }
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.modal-close:hover { background: var(--surface-high); color: var(--text); }
+
+/* New Post Form */
+.new-post-form { display: flex; flex-direction: column; gap: 14px; }
+.new-post-form textarea {
+  width: 100%;
+  background: var(--surface-mid);
+  border: 1px solid var(--outline-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--text);
+  font-family: var(--font-body);
+  outline: none;
+  resize: none;
+  min-height: 120px;
+  transition: border-color 0.2s;
+  line-height: 1.6;
+}
+.new-post-form textarea::placeholder { color: var(--text-muted); font-style: italic; }
+.new-post-form textarea:focus { border-color: var(--primary); }
+.new-post-form input {
+  width: 100%;
+  background: var(--surface-mid);
+  border: 1px solid var(--outline-soft);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--text);
+  font-family: var(--font-display);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.new-post-form input::placeholder { color: var(--text-muted); }
+.new-post-form input:focus { border-color: var(--primary); }
+.new-post-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+.btn-ghost {
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  border: 1px solid var(--outline-soft);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.btn-ghost:hover { background: var(--surface-high); color: var(--text); }
+.btn-submit {
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary-container), var(--secondary-container));
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  box-shadow: 0 4px 16px rgba(110,31,40,0.4);
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s;
+  cursor: pointer;
+  border: none;
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,30,45,0.5); }
+
+/* ── FAB ── */
+.fab {
+  position: fixed;
+  bottom: 88px; right: 24px;
+  width: 56px; height: 56px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--secondary-container), var(--primary-container));
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text);
+  box-shadow: 0 6px 24px rgba(110,31,40,0.6);
+  z-index: 150;
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s;
+  display: none;
+}
+.fab:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(139,30,45,0.7); }
+.fab:active { transform: scale(0.95); }
+
+/* =========================================================
+   NOTIFICATION TOAST
+   ========================================================= */
+.toast {
+  position: fixed;
+  top: 20px; right: 20px;
+  background: var(--surface-high);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--text-soft);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  z-index: 500;
+  transform: translateX(120%);
+  transition: transform 0.4s var(--ease-spring);
+  max-width: 280px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toast.show { transform: translateX(0); }
+.toast .material-symbols-outlined { color: var(--primary); font-size: 18px; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .topbar { display: flex; }
+  .bottom-nav { display: block; }
+  .fab { display: flex; }
+
+  .app-content { margin-left: 0; padding-top: var(--header-h); }
+  .view { padding: 24px 20px 80px; }
+  .view-header { margin-bottom: 24px; }
+
+  .banner-card { min-height: 280px; }
+  .banner-card__content { flex-direction: column; align-items: flex-start; }
+  .btn-cta { width: 100%; justify-content: center; }
+
+  .conversations-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+  .chat-area { min-height: 400px; }
+
+  .recs-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+  .profile-stats { gap: 24px; }
+
+  .login-card { padding: 36px 28px; }
+}
+
+@media (max-width: 480px) {
+  .recs-grid { grid-template-columns: repeat(2, 1fr); }
+  .profile-stats { gap: 20px; }
+}
+
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,300&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+</head>
+<body>
+
+<!-- =====================================================
+     TOAST
+     ===================================================== -->
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <span class="material-symbols-outlined">check_circle</span>
+  <span></span>
+</div>
+
+<!-- =====================================================
+     PAGE: LOGIN
+     ===================================================== -->
+<div id="page-login" class="page active">
+  <div class="login-bg">
+    <div class="login-bg__glow"></div>
+    <div class="login-bg__grid"></div>
+  </div>
+
+  <main class="login-card">
+    <div class="login-brand">DTF</div>
+
+    <div class="login-header">
+      <h1>Bem-vindo</h1>
+      <p>Cinema &amp; Filosofia — um espaço só seu</p>
+    </div>
+
+    <div id="login-error" class="login-error" role="alert"></div>
+
+    <form class="login-form" id="login-form" novalidate>
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="seu@email.com" autocomplete="email">
+        <div class="input-underline"></div>
+      </div>
+      <div class="input-group">
+        <label for="password">Senha</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+        <div class="input-underline"></div>
+      </div>
+      <button type="submit" class="btn-primary">
+        <span class="material-symbols-outlined">login</span>
+        Continuar
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <a href="#" id="signup-link">Ainda não tem conta? Criar agora</a>
+    </div>
+  </main>
+</div>
+
+
+<!-- =====================================================
+     PAGE: APP
+     ===================================================== -->
+<div id="page-app" class="page">
+
+  <!-- Sidebar Overlay (Mobile) -->
+  <div id="sidebar-overlay" style="
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(4px); z-index:99;
+  "></div>
+  <style>
+    #sidebar-overlay.active { display:block; }
+  </style>
+
+  <!-- ── Sidebar ── -->
+  <nav class="sidebar" id="sidebar" aria-label="Navegação principal">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand__logo">DTF</div>
+      <div class="sidebar-brand__sub">Cinema &amp; Filosofia</div>
+    </div>
+
+    <div class="sidebar-nav">
+      <ul>
+        <li class="nav-item active" data-view="feed">
+          <a href="#" data-view="feed">
+            <span class="material-symbols-outlined">home</span>
+            Início
+          </a>
+        </li>
+        <li class="nav-item" data-view="conversations">
+          <a href="#" data-view="conversations">
+            <span class="material-symbols-outlined">chat_bubble</span>
+            Conversas
+          </a>
+        </li>
+        <li class="nav-item" data-view="recommendations">
+          <a href="#" data-view="recommendations">
+            <span class="material-symbols-outlined">auto_awesome</span>
+            Recomendações
+          </a>
+        </li>
+        <li class="nav-item" data-view="profile">
+          <a href="#" data-view="profile">
+            <span class="material-symbols-outlined">account_circle</span>
+            Meu Perfil
+          </a>
+        </li>
+        <li class="nav-item" data-view="settings">
+          <a href="#" data-view="settings">
+            <span class="material-symbols-outlined">settings</span>
+            Configurações
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="#" data-action="logout">
+        <span class="material-symbols-outlined">logout</span>
+        Sair
+      </a>
+    </div>
+  </nav>
+
+  <!-- ── Mobile Top Bar ── -->
+  <header class="topbar" role="banner">
+    <button class="topbar-btn" id="mobile-menu-toggle" aria-label="Menu">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <span class="topbar-brand">DTF</span>
+    <div class="topbar-actions">
+      <button class="topbar-btn" data-action="search" aria-label="Buscar">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <button class="topbar-btn" data-action="notifications" aria-label="Notificações">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <img src="https://i.pravatar.cc/150?img=47" alt="Avatar" class="avatar-sm" data-user-avatar style="width:32px;height:32px;">
+    </div>
+  </header>
+
+  <!-- ── Mobile Bottom Nav ── -->
+  <nav class="bottom-nav" aria-label="Navegação mobile">
+    <ul>
+      <li class="active" data-view="feed">
+        <a href="#" data-view="feed">
+          <span class="material-symbols-outlined">home</span>
+          Início
+        </a>
+      </li>
+      <li data-view="conversations">
+        <a href="#" data-view="conversations">
+          <span class="material-symbols-outlined">chat_bubble</span>
+          Conversas
+        </a>
+      </li>
+      <li data-view="recommendations">
+        <a href="#" data-view="recommendations">
+          <span class="material-symbols-outlined">auto_awesome</span>
+          Filmes
+        </a>
+      </li>
+      <li data-view="profile">
+        <a href="#" data-view="profile">
+          <span class="material-symbols-outlined">account_circle</span>
+          Perfil
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ── FAB (Mobile New Post) ── -->
+  <button class="fab" id="fab" aria-label="Nova publicação">
+    <span class="material-symbols-outlined">add</span>
+  </button>
+
+  <!-- ── App Content ── -->
+  <div class="app-content">
+
+    <!-- ============================================
+         VIEW: FEED
+         ============================================ -->
+    <section class="view active" id="view-feed" aria-label="Feed">
+      <div class="view-header">
+        <h2 class="view-title">Feed</h2>
+        <div class="header-actions">
+          <button class="icon-btn" data-action="search" aria-label="Buscar">
+            <span class="material-symbols-outlined">search</span>
+          </button>
+          <button class="icon-btn" data-action="notifications" aria-label="Notificações">
+            <span class="material-symbols-outlined">notifications</span>
+          </button>
+          <img src="https://i.pravatar.cc/150?img=47" alt="Avatar" class="avatar-sm" data-user-avatar data-view="profile" style="cursor:pointer">
+        </div>
+      </div>
+
+      <!-- Stories -->
+      <section class="stories-section" aria-label="Stories">
+        <div class="stories-scroll hide-scroll">
+          <!-- Add Story -->
+          <div class="story-item">
+            <button class="story-add-btn" aria-label="Criar novo story">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+            <span class="story-name">Novo</span>
+          </div>
+          <!-- Story Items -->
+          <div class="story-item">
+            <div class="story-ring">
+              <img src="https://i.pravatar.cc/150?img=12" alt="Lucas">
+            </div>
+            <span class="story-name">Lucas</span>
+          </div>
+          <div class="story-item">
+            <div class="story-ring">
+              <img src="https://i.pravatar.cc/150?img=9" alt="Marina">
+            </div>
+            <span class="story-name">Marina</span>
+          </div>
+          <div class="story-item">
+            <div class="story-ring seen">
+              <img src="https://i.pravatar.cc/150?img=52" alt="João" style="opacity:0.6">
+            </div>
+            <span class="story-name" style="color:var(--text-muted)">João</span>
+          </div>
+          <div class="story-item">
+            <div class="story-ring">
+              <img src="https://i.pravatar.cc/150?img=33" alt="Clara">
+            </div>
+            <span class="story-name">Clara</span>
+          </div>
+          <div class="story-item">
+            <div class="story-ring">
+              <img src="https://i.pravatar.cc/150?img=60" alt="Paulo">
+            </div>
+            <span class="story-name">Paulo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Banner -->
+      <div class="banner-card" role="article">
+        <div class="banner-card__bg">
+          <img
+            src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&h=600&fit=crop"
+            alt="Cinema interior">
+        </div>
+        <div class="banner-card__content">
+          <div class="banner-card__info">
+            <div class="banner-chip">Comunidade</div>
+            <h2>CineClub DTF</h2>
+            <p>Junte-se à nossa sessão semanal de debate. Nesta quinta, analisamos o existencialismo em clássicos do sci-fi.</p>
+            <div class="banner-members">
+              <div class="avatar-stack">
+                <img src="https://i.pravatar.cc/150?img=11" alt="Membro">
+                <img src="https://i.pravatar.cc/150?img=22" alt="Membro">
+                <img src="https://i.pravatar.cc/150?img=33" alt="Membro">
+                <div class="avatar-count">+42</div>
+              </div>
+              <span>participando agora</span>
+            </div>
+          </div>
+          <button class="btn-cta" aria-label="Entrar no CineClub">
+            Entrar agora
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- New post trigger -->
+      <div class="section-label">
+        Publicações
+        <button
+          style="background:rgba(110,31,40,0.2);border:1px solid rgba(255,179,181,0.2);border-radius:9999px;padding:6px 16px;font-family:var(--font-display);font-size:12px;font-weight:600;color:var(--primary);cursor:pointer;display:flex;align-items:center;gap:5px;transition:background 0.2s"
+          data-action="new-post"
+          onmouseover="this.style.background='rgba(110,31,40,0.35)'"
+          onmouseout="this.style.background='rgba(110,31,40,0.2)'"
+        >
+          <span class="material-symbols-outlined" style="font-size:16px">edit</span>
+          Nova
+        </button>
+      </div>
+
+      <!-- Posts -->
+      <div class="posts-grid" id="posts-container" aria-label="Publicações"></div>
+    </section>
+
+
+    <!-- ============================================
+         VIEW: CONVERSATIONS
+         ============================================ -->
+    <section class="view" id="view-conversations" aria-label="Conversas">
+      <div class="view-header">
+        <h2 class="view-title">Conversas</h2>
+        <div class="header-actions">
+          <button class="icon-btn" data-action="search"><span class="material-symbols-outlined">search</span></button>
+          <button class="icon-btn" data-action="new-post"><span class="material-symbols-outlined">edit_square</span></button>
+        </div>
+      </div>
+
+      <div class="conversations-layout">
+        <!-- Conv List -->
+        <aside class="conv-list">
+          <div class="conv-search">
+            <input type="search" placeholder="Buscar conversa…" aria-label="Buscar conversa">
+          </div>
+          <div class="conv-items hide-scroll" id="conv-list"></div>
+        </aside>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+          <header class="chat-header" id="chat-header"></header>
+          <div class="chat-messages hide-scroll" id="chat-messages"></div>
+          <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Escreva sua mensagem…" autocomplete="off">
+            <button class="send-btn" id="send-btn" aria-label="Enviar">
+              <span class="material-symbols-outlined">send</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================
+         VIEW: RECOMMENDATIONS
+         ============================================ -->
+    <section class="view" id="view-recommendations" aria-label="Recomendações">
+      <div class="view-header">
+        <h2 class="view-title">Recomendações</h2>
+        <div class="header-actions">
+          <button class="icon-btn" data-action="search"><span class="material-symbols-outlined">tune</span></button>
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-bottom:20px">
+        Para você
+        <a href="#" style="cursor:pointer">Ver todos</a>
+      </div>
+      <div class="recs-grid" id="films-grid"></div>
+
+      <div class="section-label" style="margin-top:8px;margin-bottom:20px">
+        Minha Lista
+        <a href="#" style="cursor:pointer">Gerenciar</a>
+      </div>
+      <div class="watchlist-items" id="watchlist-list"></div>
+    </section>
+
+
+    <!-- ============================================
+         VIEW: PROFILE
+         ============================================ -->
+    <section class="view" id="view-profile" aria-label="Perfil">
+      <div class="view-header">
+        <h2 class="view-title">Meu Perfil</h2>
+        <div class="header-actions">
+          <button class="icon-btn" data-action="notifications"><span class="material-symbols-outlined">share</span></button>
+        </div>
+      </div>
+
+      <!-- Profile Hero -->
+      <div class="profile-hero">
+        <div class="profile-hero__cover"></div>
+        <img class="profile-avatar" src="https://i.pravatar.cc/150?img=47" alt="Avatar" data-user-avatar>
+        <div class="profile-name" data-user-name>Carregando…</div>
+        <div class="profile-handle" data-user-handle>@usuario</div>
+        <p class="profile-bio">Cinéfila convicta. Acredito que o cinema é a forma mais sincera de filosofia.</p>
+        <div class="profile-stats">
+          <div class="stat-item"><div class="stat-value">124</div><div class="stat-label">Filmes</div></div>
+          <div class="stat-item"><div class="stat-value">1.2k</div><div class="stat-label">Seguidores</div></div>
+          <div class="stat-item"><div class="stat-value">89</div><div class="stat-label">Seguindo</div></div>
+        </div>
+        <button class="btn-edit">
+          <span class="material-symbols-outlined" style="font-size:16px">edit</span>
+          Editar perfil
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div data-tab-group>
+        <div class="profile-tabs">
+          <button class="tab-btn active" data-tab="posts">Publicações</button>
+          <button class="tab-btn" data-tab="lists">Listas</button>
+          <button class="tab-btn" data-tab="watched">Assistidos</button>
+        </div>
+
+        <div class="tab-content active" data-tab-content="posts">
+          <div class="posts-grid" style="max-width:100%">
+            <article class="post-card">
+              <header class="post-header">
+                <img class="post-avatar" src="https://i.pravatar.cc/150?img=47" alt="Avatar" data-user-avatar>
+                <div class="post-meta">
+                  <div class="post-author" data-user-name>Seu perfil</div>
+                  <div class="post-time">3 dias atrás</div>
+                </div>
+              </header>
+              <p class="post-body">Toda obra de <strong>Andrei Tarkovsky</strong> começa onde o roteiro termina. É na respiração entre as cenas que o verdadeiro filme existe.</p>
+              <button class="post-film-tag">
+                <span class="material-symbols-outlined" style="font-size:14px">local_movies</span>
+                🎬 O Espelho (1975)
+              </button>
+              <div class="post-chips">
+                <span class="chip">#Tarkovsky</span>
+                <span class="chip">#CinemaComo Arte</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="tab-content" data-tab-content="lists">
+          <p style="color:var(--text-muted);font-size:14px;padding:24px 0;font-style:italic">Suas listas aparecerão aqui. Crie uma na seção de Recomendações.</p>
+        </div>
+
+        <div class="tab-content" data-tab-content="watched">
+          <div class="recs-grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">
+            <div class="film-card">
+              <img class="film-card__poster" src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&h=600&fit=crop" alt="Persona" loading="lazy">
+              <div class="film-card__info">
+                <div class="film-card__title">Persona</div>
+                <div class="film-card__year">Bergman · 1966</div>
+              </div>
+            </div>
+            <div class="film-card">
+              <img class="film-card__poster" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=600&fit=crop" alt="Solaris" loading="lazy">
+              <div class="film-card__info">
+                <div class="film-card__title">Solaris</div>
+                <div class="film-card__year">Tarkovsky · 1972</div>
+              </div>
+            </div>
+            <div class="film-card">
+              <img class="film-card__poster" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&h=600&fit=crop" alt="Mulholland Drive" loading="lazy">
+              <div class="film-card__info">
+                <div class="film-card__title">Mulholland Drive</div>
+                <div class="film-card__year">Lynch · 2001</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================
+         VIEW: SETTINGS
+         ============================================ -->
+    <section class="view" id="view-settings" aria-label="Configurações">
+      <div class="view-header">
+        <h2 class="view-title">Configurações</h2>
+      </div>
+
+      <div class="settings-sections">
+
+        <!-- Account -->
+        <div class="settings-section">
+          <div class="settings-section__title">Conta</div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-row__label">Email</div>
+              <div class="setting-row__desc" data-user-email>—</div>
+            </div>
+            <button class="btn-ghost" style="font-size:12px;padding:6px 14px">Alterar</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-row__label">Senha</div>
+              <div class="setting-row__desc">Última alteração há 30 dias</div>
+            </div>
+            <button class="btn-ghost" style="font-size:12px;padding:6px 14px">Alterar</button>
+          </div>
+        </div>
+
+        <!-- Notificações -->
+        <div class="settings-section">
+          <div class="settings-section__title">Notificações</div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-row__label">Notificações push</div>
+              <div class="setting-row__desc">Receba alertas de curtidas e comentários</div>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-row__label">Email de digest semanal</div>
+              <div class="setting-row__desc">Resumo dos melhores posts do CineClub</div>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-row__label">Novos seguidores</div>
+              <div class="setting-row__desc">Notificar quando alguém começar a seguir</div>
+            </div>
+            <div class="toggle"></div>
+          </div>
+        </div>
+
+        <!-- Privacidade -->
+        <div class="settings-section">
+          <div class="settings-section__title">Privacidade</div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-row__label">Perfil público</div>
+              <div class="setting-row__desc">Visível para todos os usuários do DTF</div>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-row__label">Mostrar atividade de filme</div>
+              <div class="setting-row__desc">Exibir o que está assistindo agora</div>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+        </div>
+
+        <!-- Aparência -->
+        <div class="settings-section">
+          <div class="settings-section__title">Aparência</div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-row__label">Idioma</div>
+            </div>
+            <select class="setting-select" aria-label="Idioma">
+              <option>Português (BR)</option>
+              <option>English</option>
+              <option>Español</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-row__label">Tamanho do texto</div>
+            </div>
+            <select class="setting-select" aria-label="Tamanho do texto">
+              <option>Padrão</option>
+              <option>Grande</option>
+              <option>Pequeno</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="settings-section">
+          <div class="settings-section__title">Zona de Perigo</div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-row__label">Sair da conta</div>
+              <div class="setting-row__desc">Encerrar sessão neste dispositivo</div>
+            </div>
+            <button class="btn-danger" data-action="logout">Sair</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-row__label">Excluir conta</div>
+              <div class="setting-row__desc">Esta ação é permanente e irreversível</div>
+            </div>
+            <button class="btn-danger">Excluir</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- end .app-content -->
+</div><!-- end #page-app -->
+
+
+<!-- =====================================================
+     MODAL: NEW POST
+     ===================================================== -->
+<div class="modal-backdrop" id="modal-new-post" role="dialog" aria-modal="true" aria-label="Nova publicação">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Nova Publicação</span>
+      <button class="modal-close" data-modal-close="modal-new-post" aria-label="Fechar">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <form class="new-post-form" id="new-post-form" novalidate>
+      <textarea placeholder="O que o cinema está te dizendo hoje?…" rows="5" aria-label="Conteúdo do post"></textarea>
+      <input type="text" placeholder="🎬 Filme associado (opcional)" aria-label="Filme">
+      <div class="new-post-actions">
+        <button type="button" class="btn-ghost" data-modal-close="modal-new-post">Cancelar</button>
+        <button type="submit" class="btn-submit">
+          <span style="display:flex;align-items:center;gap:5px">
+            <span class="material-symbols-outlined" style="font-size:16px">send</span>
+            Publicar
+          </span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// =========================================================
+// DTF — De Todas as Formas  |  app.js
+// =========================================================
+
+'use strict';
+
+// ── State ──
+const state = {
+  user: null,
+  activeView: 'feed',
+  posts: [],
+  activeConv: 0,
+};
+
+// ── Fake Data ──
+const USERS = [
+  { id: 1, name: 'Ana Lima',    handle: '@analima',   avatar: 'https://i.pravatar.cc/150?img=47', bio: 'Cinéfila convicta. Tarkovsky me fez chorar três vezes.',     films: 142, followers: 1280, following: 89 },
+  { id: 2, name: 'Lucas Freitas', handle: '@lucasf', avatar: 'https://i.pravatar.cc/150?img=12', bio: 'Roteirista em formação. Godard e café preto.',              films: 88,  followers: 340,  following: 210 },
+  { id: 3, name: 'Marina Costa',  handle: '@marinac', avatar: 'https://i.pravatar.cc/150?img=9',  bio: 'Professora de filosofia que acredita que tudo é Bergman.', films: 205, followers: 870,  following: 130 },
+  { id: 4, name: 'João Paulo',    handle: '@jpaulo',  avatar: 'https://i.pravatar.cc/150?img=52', bio: 'Escrevo sobre cinema e nada mais importa.',               films: 67,  followers: 190,  following: 340 },
+];
+
+const DEMO_POSTS = [
+  {
+    id: 1,
+    author: USERS[2],
+    time: '2h atrás',
+    body: 'Acabei de rever <strong>Persona</strong> pela quinta vez e ainda me questiono: o que é identidade quando duas consciências se fundem? Bergman transforma a tela em espelho e nos recusa a separação segura do observador.',
+    film: '🎬 Persona (1966) — Ingmar Bergman',
+    chips: ['#Existencialismo', '#Identidade', '#CinemaSueco'],
+    likes: 48,
+    comments: 12,
+    liked: false,
+  },
+  {
+    id: 2,
+    author: USERS[1],
+    time: '5h atrás',
+    body: 'A câmera de Tarkovsky em <strong>Solaris</strong> não documenta — ela medita. Cada tomada longa é uma oração laica, um convite à paciência filosófica. Quantos filmes contemporâneos ousam confiar tanto no espectador?',
+    film: '🎬 Solaris (1972) — Andrei Tarkovsky',
+    chips: ['#SciFiFilosófico', '#Tarkovsky', '#PoesiaVisual'],
+    likes: 71,
+    comments: 19,
+    liked: true,
+  },
+  {
+    id: 3,
+    author: USERS[3],
+    time: '1d atrás',
+    body: 'Relendo meus diários de cineclube e percebi: todo grande filme é uma pergunta que a vida nos faz de volta, disfaçada de ficção. <strong>Au Hasard Balthazar</strong> me perguntou se ainda sei reconhecer inocência.',
+    film: '🎬 Au Hasard Balthazar (1966) — Robert Bresson',
+    chips: ['#Bresson', '#CinemaFrancês', '#Inocência'],
+    likes: 33,
+    comments: 7,
+    liked: false,
+  },
+];
+
+const CONVERSATIONS = [
+  {
+    id: 0,
+    user: USERS[1],
+    online: true,
+    preview: 'Você viu o Mulholland Drive?',
+    time: '2m',
+    unread: 2,
+    messages: [
+      { from: 1, text: 'Ei! Você viu o Mulholland Drive que recomendei?', time: '14:20' },
+      { from: 0, text: 'Sim! Fiquei completamente perdida na primeira metade, mas depois... 😮', time: '14:25' },
+      { from: 1, text: 'Exatamente. Lynch cria esse estado de sonho deliberado.', time: '14:26' },
+      { from: 1, text: 'Você viu o Mulholland Drive?', time: '14:31' },
+    ],
+  },
+  {
+    id: 1,
+    user: USERS[2],
+    online: false,
+    preview: 'O CineClub de quinta está confirmado!',
+    time: '1h',
+    unread: 0,
+    messages: [
+      { from: 2, text: 'O CineClub de quinta está confirmado! Às 20h no Discord.', time: '11:00' },
+      { from: 0, text: 'Perfeito! Vou preparar umas anotações sobre o tema.', time: '11:05' },
+    ],
+  },
+  {
+    id: 2,
+    user: USERS[3],
+    online: true,
+    preview: 'Que diretor você recomenda para iniciantes?',
+    time: '3h',
+    unread: 1,
+    messages: [
+      { from: 3, text: 'Olá! Tenho uma turma nova e quero apresentar cinema de autor.', time: '09:30' },
+      { from: 0, text: 'Que incrível! Para iniciantes, gosto de começar com Kurosawa.', time: '09:45' },
+      { from: 3, text: 'Que diretor você recomenda para iniciantes?', time: '10:00' },
+    ],
+  },
+];
+
+const FILMS = [
+  { title: "Persona", year: 1966, dir: "Bergman", rating: "9.8", img: "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&h=600&fit=crop" },
+  { title: "Solaris", year: 1972, dir: "Tarkovsky", rating: "9.5", img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=600&fit=crop" },
+  { title: "A Aventura", year: 1960, dir: "Antonioni", rating: "9.1", img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop" },
+  { title: "Mulholland Drive", year: 2001, dir: "Lynch", rating: "9.6", img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&h=600&fit=crop" },
+  { title: "A Doce Vida", year: 1960, dir: "Fellini", rating: "9.3", img: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=400&h=600&fit=crop" },
+  { title: "Rashomon", year: 1950, dir: "Kurosawa", rating: "9.7", img: "https://images.unsplash.com/photo-1614285975990-7e78d9e86e4d?w=400&h=600&fit=crop" },
+];
+
+const WATCHLIST = [
+  { title: "Au Hasard Balthazar", year: 1966, dir: "Robert Bresson", img: "https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?w=200&h=300&fit=crop" },
+  { title: "Viagem a Tóquio", year: 1953, dir: "Yasujirō Ozu", img: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=200&h=300&fit=crop" },
+  { title: "O Espelho", year: 1975, dir: "Andrei Tarkovsky", img: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=200&h=300&fit=crop" },
+];
+
+// =========================================================
+// INIT
+// =========================================================
+document.addEventListener('DOMContentLoaded', () => {
+  setupLogin();
+  setupNav();
+  setupNewPost();
+  setupToggles();
+  setupConversations();
+  setupTabs();
+  setupLikes();
+  renderPosts();
+});
+
+// =========================================================
+// UTILITIES
+// =========================================================
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById(pageId);
+  if (page) page.classList.add('active');
+}
+
+function showToast(msg, icon = 'check_circle') {
+  const toast = document.getElementById('toast');
+  toast.innerHTML = `<span class="material-symbols-outlined">${icon}</span>${msg}`;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// =========================================================
+// LOGIN
+// =========================================================
+function setupLogin() {
+  const form  = document.getElementById('login-form');
+  const error = document.getElementById('login-error');
+  const signupLink = document.getElementById('signup-link');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = form.querySelector('#email').value.trim();
+    const pass  = form.querySelector('#password').value;
+
+    if (!email || !pass) {
+      showLoginError('Preencha todos os campos.');
+      return;
+    }
+    if (!email.includes('@')) {
+      showLoginError('Email inválido.');
+      return;
+    }
+    if (pass.length < 4) {
+      showLoginError('Senha muito curta.');
+      return;
+    }
+
+    // Simulate login
+    error.classList.remove('visible');
+    const btn = form.querySelector('.btn-primary');
+    btn.textContent = 'Entrando...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      const namePart = email.split('@')[0];
+      state.user = { name: capitalise(namePart), email, avatar: `https://i.pravatar.cc/150?u=${email}` };
+      initApp();
+    }, 900);
+  });
+
+  signupLink.addEventListener('click', e => {
+    e.preventDefault();
+    const emailField = form.querySelector('#email');
+    const passField  = form.querySelector('#password');
+    if (!emailField.value) {
+      showLoginError('Digite um email para criar sua conta.');
+      emailField.focus();
+      return;
+    }
+    if (!passField.value || passField.value.length < 4) {
+      showLoginError('Crie uma senha com pelo menos 4 caracteres.');
+      passField.focus();
+      return;
+    }
+    const email = emailField.value.trim();
+    state.user = { name: capitalise(email.split('@')[0]), email, avatar: `https://i.pravatar.cc/150?u=${email}` };
+    initApp();
+  });
+
+  function showLoginError(msg) {
+    error.textContent = msg;
+    error.classList.add('visible');
+  }
+}
+
+function capitalise(str) {
+  return str.charAt(0).toUpperCase() + str.slice(1).replace(/[._-]/g, ' ');
+}
+
+function initApp() {
+  populateUserData();
+  showPage('page-app');
+  showView('feed');
+  showToast('Bem-vindo ao DTF!', 'movie');
+}
+
+function populateUserData() {
+  if (!state.user) return;
+  document.querySelectorAll('[data-user-avatar]').forEach(el => {
+    el.src = state.user.avatar;
+    el.alt = state.user.name;
+  });
+  document.querySelectorAll('[data-user-name]').forEach(el => {
+    el.textContent = state.user.name;
+  });
+  document.querySelectorAll('[data-user-handle]').forEach(el => {
+    el.textContent = '@' + state.user.name.toLowerCase().replace(/\s+/g, '');
+  });
+  document.querySelectorAll('[data-user-email]').forEach(el => {
+    el.textContent = state.user.email;
+  });
+}
+
+// =========================================================
+// NAVIGATION
+// =========================================================
+function setupNav() {
+  // Sidebar links
+  document.querySelectorAll('[data-view]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const view = link.dataset.view;
+      showView(view);
+    });
+  });
+
+  // Logout
+  document.querySelectorAll('[data-action="logout"]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      logout();
+    });
+  });
+
+  // Mobile hamburger / close
+  const menuToggle = document.getElementById('mobile-menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('active');
+    });
+  }
+  if (overlay) {
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('active');
+    });
+  }
+
+  // FAB → open new post modal
+  const fab = document.getElementById('fab');
+  if (fab) fab.addEventListener('click', () => openModal('modal-new-post'));
+}
+
+function showView(name) {
+  state.activeView = name;
+
+  // Views
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const view = document.getElementById(`view-${name}`);
+  if (view) view.classList.add('active');
+
+  // Sidebar nav items
+  document.querySelectorAll('.nav-item').forEach(li => {
+    li.classList.toggle('active', li.dataset.view === name);
+  });
+
+  // Bottom nav items
+  document.querySelectorAll('.bottom-nav li').forEach(li => {
+    li.classList.toggle('active', li.dataset.view === name);
+  });
+
+  // Close mobile sidebar
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  if (sidebar) sidebar.classList.remove('open');
+  if (overlay) overlay.classList.remove('active');
+
+  // If switching to feed, show FAB; else hide
+  const fab = document.getElementById('fab');
+  if (fab) fab.style.display = (name === 'feed' || name === 'conversations') ? 'flex' : 'none';
+}
+
+function logout() {
+  state.user = null;
+  showPage('page-login');
+  document.getElementById('login-form').reset();
+  const btn = document.querySelector('#login-form .btn-primary');
+  if (btn) { btn.textContent = 'Continuar'; btn.disabled = false; }
+  document.getElementById('login-error').classList.remove('visible');
+  showToast('Até logo!', 'logout');
+}
+
+// =========================================================
+// POSTS / FEED
+// =========================================================
+function renderPosts() {
+  const container = document.getElementById('posts-container');
+  if (!container) return;
+  container.innerHTML = '';
+  state.posts = [...DEMO_POSTS];
+  state.posts.forEach(post => {
+    container.appendChild(buildPostCard(post));
+  });
+}
+
+function buildPostCard(post) {
+  const card = document.createElement('article');
+  card.className = 'post-card';
+  card.dataset.postId = post.id;
+
+  const likedClass = post.liked ? 'liked' : '';
+  const likedFill  = post.liked ? 'icon-filled' : '';
+
+  card.innerHTML = `
+    <header class="post-header">
+      <img class="post-avatar" src="${post.author.avatar}" alt="${post.author.name}">
+      <div class="post-meta">
+        <div class="post-author">${post.author.name}</div>
+        <div class="post-time">${post.time}</div>
+      </div>
+      <button class="post-overflow" aria-label="Mais opções">
+        <span class="material-symbols-outlined">more_horiz</span>
+      </button>
+    </header>
+
+    <p class="post-body">${post.body}</p>
+
+    <button class="post-film-tag">
+      <span class="material-symbols-outlined" style="font-size:14px">local_movies</span>
+      ${post.film}
+    </button>
+
+    <div class="post-chips">
+      ${post.chips.map(c => `<span class="chip">${c}</span>`).join('')}
+    </div>
+
+    <footer class="post-actions">
+      <button class="action-btn like-btn ${likedClass}" data-post-id="${post.id}">
+        <span class="material-symbols-outlined ${likedFill}">favorite</span>
+        <span class="like-count">${post.likes}</span>
+      </button>
+      <button class="action-btn comment-btn">
+        <span class="material-symbols-outlined">chat_bubble</span>
+        ${post.comments}
+      </button>
+      <button class="action-btn">
+        <span class="material-symbols-outlined">bookmark_add</span>
+      </button>
+      <button class="action-btn" style="margin-left:auto">
+        <span class="material-symbols-outlined">share</span>
+      </button>
+    </footer>
+  `;
+
+  // Like interaction
+  card.querySelector('.like-btn').addEventListener('click', function () {
+    const p = state.posts.find(x => x.id === post.id);
+    if (!p) return;
+    p.liked = !p.liked;
+    p.likes += p.liked ? 1 : -1;
+    this.classList.toggle('liked', p.liked);
+    this.querySelector('.material-symbols-outlined').classList.toggle('icon-filled', p.liked);
+    this.querySelector('.like-count').textContent = p.likes;
+    if (p.liked) showToast('Curtiu!', 'favorite');
+  });
+
+  // Bookmark
+  card.querySelector('.action-btn:nth-child(3)').addEventListener('click', () => {
+    showToast('Adicionado à lista!', 'bookmark');
+  });
+
+  // Share
+  card.querySelector('.action-btn:last-child').addEventListener('click', () => {
+    showToast('Link copiado!', 'link');
+  });
+
+  return card;
+}
+
+// =========================================================
+// NEW POST MODAL
+// =========================================================
+function setupNewPost() {
+  // Open buttons
+  document.querySelectorAll('[data-action="new-post"]').forEach(btn => {
+    btn.addEventListener('click', () => openModal('modal-new-post'));
+  });
+
+  // Close
+  document.querySelectorAll('[data-modal-close]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      closeModal(btn.dataset.modalClose);
+    });
+  });
+
+  // Backdrop close
+  document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+    backdrop.addEventListener('click', e => {
+      if (e.target === backdrop) {
+        backdrop.classList.remove('open');
+      }
+    });
+  });
+
+  // Submit
+  const form = document.getElementById('new-post-form');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const textArea = form.querySelector('textarea');
+      const filmInput = form.querySelector('input');
+      const text = textArea.value.trim();
+      if (!text) { showToast('Escreva algo antes de publicar.', 'warning'); return; }
+
+      const newPost = {
+        id: Date.now(),
+        author: state.user
+          ? { ...USERS[0], name: state.user.name, avatar: state.user.avatar }
+          : USERS[0],
+        time: 'agora mesmo',
+        body: text,
+        film: filmInput.value ? `🎬 ${filmInput.value}` : '🎬 Sem filme associado',
+        chips: [],
+        likes: 0,
+        comments: 0,
+        liked: false,
+      };
+
+      state.posts.unshift(newPost);
+      const container = document.getElementById('posts-container');
+      const card = buildPostCard(newPost);
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(-12px)';
+      container.prepend(card);
+      requestAnimationFrame(() => {
+        card.style.transition = 'opacity 0.4s, transform 0.4s';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      });
+
+      form.reset();
+      closeModal('modal-new-post');
+      showView('feed');
+      showToast('Post publicado!', 'check_circle');
+    });
+  }
+}
+
+// =========================================================
+// CONVERSATIONS
+// =========================================================
+function setupConversations() {
+  const list = document.getElementById('conv-list');
+  if (!list) return;
+
+  CONVERSATIONS.forEach((conv, idx) => {
+    const item = document.createElement('div');
+    item.className = 'conv-item' + (idx === 0 ? ' active' : '');
+    item.innerHTML = `
+      <div class="conv-item__avatar">
+        <img src="${conv.user.avatar}" alt="${conv.user.name}">
+        ${conv.online ? '<div class="online-dot"></div>' : ''}
+      </div>
+      <div class="conv-item__info">
+        <div class="conv-item__name">${conv.user.name}</div>
+        <div class="conv-item__preview">${conv.preview}</div>
+      </div>
+      <div class="conv-item__time">${conv.time}</div>
+      ${conv.unread ? `<div class="conv-item__badge">${conv.unread}</div>` : ''}
+    `;
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.conv-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+      // Remove badge
+      const badge = item.querySelector('.conv-item__badge');
+      if (badge) badge.remove();
+      loadChat(conv);
+    });
+    list.appendChild(item);
+  });
+
+  // Load first by default
+  loadChat(CONVERSATIONS[0]);
+
+  // Chat send
+  const sendBtn  = document.getElementById('send-btn');
+  const chatInput = document.getElementById('chat-input');
+  if (sendBtn && chatInput) {
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      appendMessage({ from: 0, text, time: nowTime() });
+      chatInput.value = '';
+      // Fake reply after 1.5s
+      setTimeout(() => {
+        const conv = CONVERSATIONS[state.activeConv];
+        const replies = [
+          'Concordo completamente!',
+          'Nunca pensei por essa perspectiva…',
+          'Que cena incrível essa que você citou.',
+          'Você precisa ver também Andrei Rublev.',
+          'Boa análise! Vou reler isso depois.',
+        ];
+        appendMessage({
+          from: conv.user.id,
+          text: replies[Math.floor(Math.random() * replies.length)],
+          time: nowTime(),
+          avatar: conv.user.avatar,
+        });
+      }, 1500);
+    }
+    sendBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+    });
+  }
+}
+
+function loadChat(conv) {
+  state.activeConv = conv.id;
+  const header = document.getElementById('chat-header');
+  const msgs   = document.getElementById('chat-messages');
+  if (!header || !msgs) return;
+
+  header.innerHTML = `
+    <img src="${conv.user.avatar}" alt="${conv.user.name}">
+    <div>
+      <div class="chat-header__name">${conv.user.name}</div>
+      <div class="chat-header__status">${conv.online ? '● Online agora' : 'Offline'}</div>
+    </div>
+  `;
+
+  msgs.innerHTML = '';
+  conv.messages.forEach(msg => appendMessage({ ...msg, avatar: conv.user.avatar }, false));
+  scrollChat();
+}
+
+function appendMessage(msg, scroll = true) {
+  const msgs = document.getElementById('chat-messages');
+  if (!msgs) return;
+  const isSelf = msg.from === 0;
+  const div = document.createElement('div');
+  div.className = `msg${isSelf ? ' sent' : ''}`;
+  div.innerHTML = `
+    ${!isSelf ? `<img class="msg__avatar" src="${msg.avatar}" alt="avatar">` : ''}
+    <div class="msg__bubble">${escapeHtml(msg.text)}</div>
+  `;
+  msgs.appendChild(div);
+  if (scroll) scrollChat();
+}
+
+function scrollChat() {
+  const msgs = document.getElementById('chat-messages');
+  if (msgs) msgs.scrollTop = msgs.scrollHeight;
+}
+
+function nowTime() {
+  return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// =========================================================
+// RECOMMENDATIONS
+// =========================================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderFilmCards();
+  renderWatchlist();
+});
+
+function renderFilmCards() {
+  const grid = document.getElementById('films-grid');
+  if (!grid) return;
+  FILMS.forEach(film => {
+    const card = document.createElement('div');
+    card.className = 'film-card';
+    card.innerHTML = `
+      <img class="film-card__poster" src="${film.img}" alt="${film.title}" loading="lazy">
+      <div class="film-card__overlay"></div>
+      <div class="film-card__info">
+        <div class="film-card__title">${film.title}</div>
+        <div class="film-card__year">${film.dir} · ${film.year}</div>
+        <div class="film-card__rating">
+          <span class="material-symbols-outlined icon-filled" style="font-size:14px;color:var(--primary)">star</span>
+          ${film.rating}
+        </div>
+      </div>
+    `;
+    card.addEventListener('click', () => showToast(`Adicionado: ${film.title}`, 'bookmark_add'));
+    grid.appendChild(card);
+  });
+}
+
+function renderWatchlist() {
+  const list = document.getElementById('watchlist-list');
+  if (!list) return;
+  let watchlist = [...WATCHLIST];
+
+  function render() {
+    list.innerHTML = '';
+    watchlist.forEach((film, idx) => {
+      const item = document.createElement('div');
+      item.className = 'watchlist-item';
+      item.innerHTML = `
+        <img class="watchlist-thumb" src="${film.img}" alt="${film.title}" loading="lazy">
+        <div class="watchlist-info">
+          <div class="watchlist-title">${film.title}</div>
+          <div class="watchlist-meta">${film.dir} · ${film.year}</div>
+        </div>
+        <button class="watchlist-remove" data-idx="${idx}" aria-label="Remover">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      `;
+      item.querySelector('.watchlist-remove').addEventListener('click', e => {
+        e.stopPropagation();
+        watchlist.splice(idx, 1);
+        render();
+        showToast('Removido da lista.', 'remove_circle');
+      });
+      list.appendChild(item);
+    });
+    if (watchlist.length === 0) {
+      list.innerHTML = '<p style="color:var(--text-muted);font-size:14px;padding:16px 0">Sua lista está vazia.</p>';
+    }
+  }
+  render();
+}
+
+// =========================================================
+// PROFILE TABS
+// =========================================================
+function setupTabs() {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.closest('[data-tab-group]');
+      const targetId = btn.dataset.tab;
+
+      group.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      group.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      const target = group.querySelector(`[data-tab-content="${targetId}"]`);
+      if (target) target.classList.add('active');
+    });
+  });
+}
+
+// =========================================================
+// SETTINGS TOGGLES
+// =========================================================
+function setupToggles() {
+  document.querySelectorAll('.toggle').forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('on');
+    });
+  });
+}
+
+// =========================================================
+// SEARCH BUTTON
+// =========================================================
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-action="search"]').forEach(btn => {
+    btn.addEventListener('click', () => showToast('Busca em breve!', 'search'));
+  });
+  document.querySelectorAll('[data-action="notifications"]').forEach(btn => {
+    btn.addEventListener('click', () => showToast('Você está em dia!', 'notifications'));
+  });
+});
+
+</script>
+</body>
+</html>
